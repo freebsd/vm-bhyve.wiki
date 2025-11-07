@@ -23,6 +23,7 @@
   - [Serial Console Output with the UEFI](https://github.com/churchers/vm-bhyve/wiki/Serial-Console-Output-with-the-UEFI-loader)
   - [VM migration](https://github.com/churchers/vm-bhyve/wiki/VM-Migration)
   - [Cloud Images](https://github.com/churchers/vm-bhyve/wiki/cloud-images)
+  - [Simple PCI Passthrough](https://github.com/freebsd/vm-bhyve/wiki/Simple-PCI-Passthrough)
 
 **Development**
   - [Code Layout](https://github.com/churchers/vm-bhyve/wiki/Code-Layout)
