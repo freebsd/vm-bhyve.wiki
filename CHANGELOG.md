@@ -4,7 +4,7 @@
 
 This is the first release by the new development team since the repository was moved under the FreeBSD GitHub organization.
 
-The repository has been moved under the FreeBSD GitHub organization due to years of inactivity by the original author, [Matt Churchyard](https://github.com/churchers/vm-bhyve). This move ensures continued development and maintenance and keeps vm-bhyve a useful tool. We sincerely thank him for creating such a useful and valuable tool. He will be welcomed back to the development team if he returns.
+The repository has been moved under the FreeBSD GitHub organization due to years of inactivity by the original author, [Matt Churchyard](https://github.com/churchers/vm-bhyve). This move is intended to ensure continued development and maintenance, and to keep vm-bhyve a useful tool. We sincerely thank him for creating such a useful and valuable tool. He will be welcomed back to the development team if he returns.
 
 Changes since the previous version 1.6.2 are as follows.
 
