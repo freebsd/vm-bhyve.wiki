@@ -24,6 +24,7 @@
   - [VM migration](https://github.com/churchers/vm-bhyve/wiki/VM-Migration)
   - [Cloud Images](https://github.com/churchers/vm-bhyve/wiki/cloud-images)
   - [Simple PCI Passthrough](https://github.com/freebsd/vm-bhyve/wiki/Simple-PCI-Passthrough)
+  - [Suspend and resume](../Suspend-and-resume)
 
 **Development**
   - [Code Layout](https://github.com/churchers/vm-bhyve/wiki/Code-Layout)
