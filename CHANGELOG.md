@@ -1,0 +1,40 @@
+## 1.7.0
+
+
+### New features
+- Experimental support for suspending and resuming VMs (requires custom kernel/userland)
+   - See also [Suspend and resume](https://github.com/freebsd/vm-bhyve/wiki/Suspend-and-resume) on the wiki
+- New command `vm edit`, an alias for `vm configure`
+- New option `-w` for `vm console` command to wait until VM starts before connecting to console
+- Support interactive VM start without using tmux (connect immediately to console after starting)
+- Split startup rc script into two phases to avoid circular dependency
+- Add option to configure `fwcfg`
+
+### Bug fixes
+- Continue attempting to start multiple VMs even if one fails
+- Restore the verbose option to `vm list` command
+- Increased the limit on virtual devices a VM can use by using the entire PCI device range
+- Make `
+- Prioritize ahci-cd with a bootable ISO over other devices when using `vm install` command
+- Handle issue when VM name contains "vnc"
+
+### Changes related to cloud-init
+
+- Support for injecting multiple SSH pubkeys with cloud-init
+- Support editing cloud-init config via `vm configure` command
+- Create `seed.iso` on first VM start to ensure cloud-init config edits take effect
+- Refine cloud-init network-config creation
+  - Add IPv6 support
+  - Add `searchdomains` support
+  - Use DHCP or RA when IP addresses were not specified in netconfig string
+  - Switch to routes from deprecated `gateway[46]`
+
+### Miscellaneous changes
+
+- Convert license notices to SPDX-License-Identifier
+- Switch to ISO 8601 timestamps as provided by date(1) to make outputs (e.g., logs) consistently sortable
+- Improved documentation and man page
+- Modernize VM config templates, deprecate legacy distro-specific templates
+- Introduce CI to lint man page
+- Update port location of edk2
+- Add `auto_linklocal` option to a bridge when it has an IPv6 address
