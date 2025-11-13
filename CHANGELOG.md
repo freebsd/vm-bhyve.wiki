@@ -1,5 +1,12 @@
 ## 1.7.0
 
+### Announcements
+
+This is the first release by the new development team since the repository was moved under the FreeBSD GitHub organization.
+
+The repository has been moved under the FreeBSD GitHub organization due to years of inactivity by the original author, [Matt Churchyard](https://github.com/churchers/vm-bhyve). This move ensures continued development and maintenance and keeps vm-bhyve a useful tool. We sincerely thank him for creating such a useful and valuable tool. He will be welcomed back to the development team if he returns.
+
+Changes since the previous version 1.6.2 are as follows.
 
 ### New features
 - Experimental support for suspending and resuming VMs (requires custom kernel/userland)
@@ -7,14 +14,13 @@
 - New command `vm edit`, an alias for `vm configure`
 - New option `-w` for `vm console` command to wait until VM starts before connecting to console
 - Support interactive VM start without using tmux (connect immediately to console after starting)
-- Split startup rc script into two phases to avoid circular dependency
+- Split startup rc script into two phases (network switches and VM startup) to avoid circular dependency
 - Add option to configure `fwcfg`
 
 ### Bug fixes
 - Continue attempting to start multiple VMs even if one fails
 - Restore the verbose option to `vm list` command
-- Increased the limit on virtual devices a VM can use by using the entire PCI device range
-- Make `
+- Increased the limit on virtual devices a VM can use by utilizing the entire PCI device range
 - Prioritize ahci-cd with a bootable ISO over other devices when using `vm install` command
 - Handle issue when VM name contains "vnc"
 
@@ -32,8 +38,8 @@
 ### Miscellaneous changes
 
 - Convert license notices to SPDX-License-Identifier
-- Switch to ISO 8601 timestamps as provided by date(1) to make outputs (e.g., logs) consistently sortable
-- Improved documentation and man page
+- Switch to ISO 8601 timestamps as provided by date(1) to make outputs such as logs consistently sortable
+- Improved documentation and man pages
 - Modernize VM config templates, deprecate legacy distro-specific templates
 - Introduce CI to lint man page
 - Update port location of edk2
