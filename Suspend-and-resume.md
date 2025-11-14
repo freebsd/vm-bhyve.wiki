@@ -26,6 +26,7 @@ WITH_BHYVE_SNAPSHOT=yes
 
 ### Kernel config
 
+Create a file with the following contents at `/usr/src/sys/amd64/conf/GENERIC-BHYVESNAPSHOT`.
 
 ```
 include       GENERIC
