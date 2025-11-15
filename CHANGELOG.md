@@ -1,4 +1,4 @@
-## 1.7.0
+## vm-bhyve 1.7.0
 
 ### Announcements
 
