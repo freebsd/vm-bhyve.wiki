@@ -9,7 +9,8 @@
 
 ### Miscellaneous changes
 - Wrap long lines in usage information and man page
-
+- Describe the options for the `vm create` command in man page
+- CI: Switch to FreeBSD 14.3 as 14.2 is no longer available
 ### 
 
 ## vm-bhyve 1.7.0
