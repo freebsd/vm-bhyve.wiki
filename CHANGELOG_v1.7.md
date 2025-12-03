@@ -1,5 +1,17 @@
 ## vm-bhyve 1.7.1
 
+### New features
+- Add support for providing arbitrary user-data to cloud-init
+- Accept options for passthru devices
+
+### Bug fixes
+- Silence the warning from qemu-img when creating 
+
+### Miscellaneous changes
+- Wrap long lines in usage information and man page
+
+### 
+
 ## vm-bhyve 1.7.0
 
 ### Announcements
