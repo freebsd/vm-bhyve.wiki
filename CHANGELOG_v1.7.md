@@ -5,7 +5,8 @@
 - Accept options for passthru devices
 
 ### Bug fixes
-- Silence the warning from qemu-img when creating 
+- Silence the warning from qemu-img when creating
+- Replace time-based MAC generation with a random method to prevent duplicates
 
 ### Miscellaneous changes
 - Wrap long lines in usage information and man page
