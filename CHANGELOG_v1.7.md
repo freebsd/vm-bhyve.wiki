@@ -1,5 +1,9 @@
 ## vm-bhyve 1.7.1
 
+### Announcements
+
+This is a maintenance release that includes minor new features and bug fixes. The changes are as follows.
+
 ### New features
 - Add support for providing arbitrary user-data to cloud-init
 - Accept options for passthru devices
@@ -13,7 +17,6 @@
 - Wrap long lines in usage information and man page
 - Describe the options for the `vm create` command in man page
 - CI: Switch to FreeBSD 14.3 as 14.2 is no longer available
-### 
 
 ## vm-bhyve 1.7.0
 
