@@ -62,8 +62,10 @@ Optionally, append `,ro` to `disk1_name` to make it read-only.
 
 On a FreeBSD guest, the 9p share can be mounted with the following command:
 
-    # mount -t 9p -o trans=virtio sharename /local/mount/point/of/share
+    # mount -t p9fs sharename /local/mount/point/of/share
 
 Persistent configuration can be done with fstab(5):
 
-    sharename          /local/mount/point/of/share    9p      trans=virtio,rw 0 0
+    sharename          /local/mount/point/of/share    p9fs      rw 0 0
+
+Additional details on 9P can found in the p9fs(4) man page.
