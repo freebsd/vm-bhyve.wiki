@@ -1,4 +1,4 @@
-## vm-bhyve 1.7.2 (2026-02-18)
+## vm-bhyve 1.7.2 (2026-02-DD)
 
 ### Announcements
 
