@@ -1,4 +1,25 @@
-## vm-bhyve 1.7.1
+## vm-bhyve 1.7.2 (2026-02-18)
+
+### Announcements
+
+This is a maintenance release that includes minor new features and bug fixes. The changes are as follows.
+
+### New features
+
+- Decompress ISO archives using `vm iso`
+
+### Bug fixes
+
+- Read LIB from DESTDIR instead of hardcoding
+
+### Miscellaneous changes
+
+- Adjust a path to the FreeBSD 14.3 iso image
+- Use canonical name for 'fw_cfg' in manpage
+
+--------
+
+## vm-bhyve 1.7.1 (2025-12-23)
 
 ### Announcements
 
@@ -18,7 +39,9 @@ This is a maintenance release that includes minor new features and bug fixes. Th
 - Describe the options for the `vm create` command in man page
 - CI: Switch to FreeBSD 14.3 as 14.2 is no longer available
 
-## vm-bhyve 1.7.0
+--------
+
+## vm-bhyve 1.7.0 (2025-11-15)
 
 ### Announcements
 
@@ -29,6 +52,7 @@ The repository has been moved under the FreeBSD GitHub organization due to years
 Changes since the previous version 1.6.2 are as follows.
 
 ### New features
+
 - Experimental support for suspending and resuming VMs (requires custom kernel/userland)
    - See also [Suspend and resume](https://github.com/freebsd/vm-bhyve/wiki/Suspend-and-resume) on the wiki
 - New command `vm edit`, an alias for `vm configure`
@@ -38,6 +62,7 @@ Changes since the previous version 1.6.2 are as follows.
 - Add option to configure `fwcfg`
 
 ### Bug fixes
+
 - Continue attempting to start multiple VMs even if one fails
 - Restore the verbose option to `vm list` command
 - Increased the limit on virtual devices a VM can use by utilizing the entire PCI device range
