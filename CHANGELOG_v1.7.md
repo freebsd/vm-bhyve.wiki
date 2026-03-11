@@ -1,4 +1,4 @@
-## vm-bhyve 1.7.2 (2026-02-DD)
+## vm-bhyve 1.7.2 (2026-03-DD)
 
 ### Announcements
 
@@ -6,6 +6,7 @@ This is a maintenance release that includes minor new features and bug fixes. Th
 
 ### New features
 
+- Add `-4`/`-6` options to `vm iso` and `vm img` to select the IP address family for downloads
 - Decompress ISO archives using `vm iso`
 
 ### Bug fixes
