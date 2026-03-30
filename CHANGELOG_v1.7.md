@@ -1,3 +1,25 @@
+## vm-bhyve 1.7.3 (2026-03-31)
+
+### Announcements
+
+This is a maintenance release that includes minor new features and bug fixes. The changes are as follows.
+
+### New features
+
+None
+
+### Bug fixes
+
+- Fix regressions introduced in v1.7.0 affecting the network setup phase of the rc script
+  - Fix network setup in VNET jail
+  - Ensure network setup is properly triggered by the rc variable vm_enable
+
+### Miscellaneous changes
+
+None
+
+--------
+
 ## vm-bhyve 1.7.2 (2026-03-13)
 
 ### Announcements
