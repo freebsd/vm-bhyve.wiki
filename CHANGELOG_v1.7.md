@@ -12,7 +12,7 @@ None
 
 - Fix regressions introduced in v1.7.0 affecting the network setup phase of the rc script
   - Fix network setup in VNET jail
-  - Ensure network setup is properly triggered by the rc variable vm_enable
+  - Ensure network setup is properly triggered by the rc variable vm_enable in `rc.conf.d/vm`
 
 ### Miscellaneous changes
 
