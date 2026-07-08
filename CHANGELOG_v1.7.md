@@ -1,3 +1,24 @@
+## vm-bhyve 1.7.4 (2026-07-08)
+
+### Announcements
+
+This is a maintenance release that includes minor new features and bug fixes. The changes are as follows.
+
+### New features
+
+None
+
+### Bug fixes
+
+- Fix typos
+- Fix an error in man page
+
+### Miscellaneous changes
+
+None
+
+--------
+
 ## vm-bhyve 1.7.3 (2026-03-30)
 
 ### Announcements
