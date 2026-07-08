@@ -10,12 +10,12 @@ None
 
 ### Bug fixes
 
-- Fix typos
-- Fix an error in man page
+None
 
 ### Miscellaneous changes
 
-None
+- Fix typos
+- Fix an error in the man page
 
 --------
 
