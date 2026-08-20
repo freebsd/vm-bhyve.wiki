@@ -1,3 +1,24 @@
+## vm-bhyve 1.7.5 (2026-08-21)
+
+### Announcements
+
+This is a maintenance release that includes minor new features and bug fixes. The changes are as follows.
+
+### New features
+
+None
+
+### Bug fixes
+
+- Fix cloud-init netconfig parsing to be more robust
+
+### Miscellaneous changes
+
+- Fix capitalization of FreeBSD in README
+- Fix typos s/netraph/netgraph/
+
+--------
+
 ## vm-bhyve 1.7.4 (2026-07-08)
 
 ### Announcements
