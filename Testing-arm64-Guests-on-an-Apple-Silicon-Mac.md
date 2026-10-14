@@ -43,7 +43,7 @@ truncate -s 40G freebsd.raw
 
 ## The cloud-init seed
 
-The images have no password set, and console input doesn't reach the guest at EL2 (see the last section), so ssh is the only way in and cloud-init will put your ssh key in:
+The stock images have no usable ssh login, so cloud-init is how your key gets in:
 
 ```
 mkdir -p seed
@@ -63,8 +63,7 @@ EOF
 
 hdiutil makehybrid -quiet -iso -joliet -default-volume-name CIDATA -o seed.iso seed
 ```
-The volume label has to be CIDATA or cloud-init won't find the seed. Root ssh stays disabled, the image ships PermitRootLogin no and cloud-init doesn't change that, so log in as freebsd and su - root has no password.
-
+`sshd_config` in the image contains `PermitRootLogin no` and cloud-init doesn't change that, so you should ssh in as freebsd user. On the serial console you can log in as root directly. Both accounts have an empty password.
 
 ## Boot the VM
 
@@ -78,12 +77,15 @@ qemu-system-aarch64 \
   -netdev user,id=n0,hostfwd=tcp:127.0.0.1:2222-:22 \
   -device virtio-net-pci,netdev=n0 \
   -device virtio-rng-pci \
-  -nographic
-```
+  -nographic \
+  -chardev socket,id=con0,path=console.sock,server=on,wait=off,logfile=console.log,logappend=on \
+  -serial chardev:con0
 
+```
+Then you can issue `nc -U console.sock` to attach, ideally under screen so the guest gets control characters.
 `virtualization=on` is the part that matters as there is no `-accel hvf,nested=on`. Without it the guest runs at EL1, `has_hyp()` returns false, and `vmm.ko` refuses to load with "Processor doesn't have support for virtualization".
 
-`seed.iso` is a cloud-init NoCloud image carrying your ssh key, since the stock images have no password set. You want ssh anyway, see below.
+`seed.iso` is a cloud-init NoCloud image that will inject your ssh key, since the stock images have no password set.
 
 ### Checking the host can actually run bhyve
 
@@ -107,13 +109,12 @@ vm create -t freebsd-arm64 myguest
 vm start myguest
 ```
 
-Things that don't work
+### Things that don't work
 
-The host VM can't reboot. The second boot dies in the firmware with "Synchronous Exception at 0x46A4C284". It's Apple's in-kernel GIC not being reset properly - QEMU pushes the reset state back register by register but never calls `hv_gic_reset()`. Turning the in-kernel GIC off does fix reboot, but it also removes the virtual GIC that vmm needs, so that's not a way out. I run qemu with -action reboot=shutdown and a small supervisor that starts it again, which makes reboot work at the cost of a new qemu process each time.
+* The host VM can't reboot. The second boot dies in the firmware with "Synchronous Exception at 0x46A4C284". It's Apple's in-kernel GIC not being reset properly - QEMU pushes the reset state back register by register but never calls `hv_gic_reset()`. Turning the in-kernel GIC off does fix reboot, but it also removes the virtual GIC that vmm needs, so that's not a way out. I run qemu with -action reboot=shutdown and a small supervisor that starts it again, which makes reboot work at the cost of a new qemu process each time.
 
-Serial console input doesn't reach the guest at EL2. Output is fine. The same firmware at EL1 takes input normally, so it's EL2 specific rather than a firmware bug. Use ssh.
 
-dhclient steals your guests' DHCP leases. This one isn't macOS specific and will bite any DHCP-addressed hypervisor. FreeBSD's cloud images set `ifconfig_DEFAULT="SYNCDHCP accept_rtadv"`, so devd runs dhclient on every interface that appears, vm-bhyve's tap interfaces included. The tap takes the address meant for the guest, and connecting to it lands on the hypervisor's own sshd instead. Move the setting onto the physical interface:
+* dhclient steals your guests' DHCP leases. This one isn't macOS specific and will bite any DHCP-addressed hypervisor. FreeBSD's cloud images set `ifconfig_DEFAULT="SYNCDHCP accept_rtadv"`, so devd runs dhclient on every interface that appears, vm-bhyve's tap interfaces included. The tap takes the address meant for the guest, and connecting to it lands on the hypervisor's own sshd instead. Move the setting onto the physical interface:
 
 ```
 sysrc ifconfig_DEFAULT=""
