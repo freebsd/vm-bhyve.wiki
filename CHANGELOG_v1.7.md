@@ -1,3 +1,24 @@
+## vm-bhyve 1.7.6 (2026-TBD-TBD)
+
+### Announcements
+
+This is a maintenance release that includes minor new features and bug fixes. The changes are as follows.
+
+### New features
+
+None
+
+### Bug fixes
+
+- Show error when non-existent switch is specified in 'switch info' 
+
+### Miscellaneous changes
+
+None
+
+--------
+
+
 ## vm-bhyve 1.7.5 (2026-08-21)
 
 ### Announcements
