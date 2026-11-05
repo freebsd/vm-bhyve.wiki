@@ -11,6 +11,11 @@ None
 ### Bug fixes
 
 - Show error when non-existent switch is specified in 'switch info' 
+- Add validation for switch names, using rules that differ from those for VM names
+    - must be no more than 12 chars (15 chars including "vm-" prefix)
+    - must start with a letter, not a digit or symbol
+    - can only include underscores as symbols, but not at the beginning or end
+    - must end with a letter or digit
 
 ### Miscellaneous changes
 
